@@ -1,0 +1,4109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BETPay AI - Complete Financial Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #FFC107;
+            --secondary: #388E3C;
+            --accent: #E65100;
+            --dark: #1B5E20;
+            --light: #F1F8E9;
+            --text: #212121;
+            --pan-african-red: #D32F2F;
+            --pan-african-green: #388E3C;
+            --pan-african-yellow: #FFC107;
+            --pan-african-black: #212121;
+            --error: #e53935;
+            --success: #43a047;
+            --ai-blue: #2196F3;
+            --ai-purple: #9C27B0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9f5e9 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f1f8e9" opacity="0.3"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23388E3C" stroke-width="0.5" opacity="0.1"/></svg>');
+        }
+        
+        /* Accessibility enhancements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+        
+        :focus {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--dark);
+            color: white;
+            padding: 8px;
+            z-index: 10000;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        .high-contrast {
+            background: black !important;
+            color: white !important;
+        }
+        
+        .high-contrast * {
+            background: black !important;
+            color: white !important;
+            border-color: white !important;
+        }
+        
+        .high-contrast-btn {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 2000;
+            padding: 10px 15px;
+            background: var(--dark);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--secondary) 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            position: relative;
+            width: 50px;
+            height: 50px;
+        }
+        
+        .logo-icon::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--pan-african-green);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        
+        .logo-icon::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            background: var(--pan-african-yellow);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        
+        .logo-text {
+            font-family: 'Ubuntu', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white;
+            letter-spacing: 1px;
+        }
+        
+        .logo-text span {
+            color: var(--pan-african-yellow);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--pan-african-yellow);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--pan-african-yellow);
+        }
+        
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--pan-african-yellow);
+            color: var(--dark);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: #ffb300;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 179, 0, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--pan-african-yellow);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 193, 7, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 5rem 5%;
+            display: flex;
+            align-items: center;
+            min-height: 90vh;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(27, 94, 32, 0.1) 0%, rgba(56, 142, 60, 0.1) 100%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .hero-text h1 span {
+            color: var(--accent);
+            position: relative;
+        }
+        
+        .hero-text h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 193, 7, 0.4);
+            z-index: -1;
+        }
+        
+        .hero-text p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            color: var(--text);
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-lg {
+            padding: 1.1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .phone-mockup {
+            position: relative;
+            width: 320px;
+            height: 640px;
+            background: #111;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            border: 10px solid #222;
+        }
+        
+        .phone-screen {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            right: 10px;
+            bottom: 20px;
+            background: linear-gradient(135deg, #1B5E20 0%, #388E3C 100%);
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .app-logo {
+            font-weight: 700;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .app-balance {
+            color: white;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .app-balance h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+        
+        .app-balance h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        /* Quick Send Section */
+        .quick-send-section {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .quick-send-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .favorites-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+        
+        .favorite-recipient {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+            cursor: pointer;
+        }
+        
+        .favorite-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .favorite-recipient:hover .favorite-avatar {
+            background: var(--pan-african-yellow);
+            color: var(--dark);
+            transform: scale(1.1);
+        }
+        
+        .favorite-name {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 70px;
+        }
+        
+        .app-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .app-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+        
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .app-action:hover .app-icon {
+            background: var(--pan-african-yellow);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+        
+        .app-transfer {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+        
+        .transfer-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .transfer-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-group label {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            background: #f9f9f9;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--pan-african-green);
+            box-shadow: 0 0 0 2px rgba(56, 142, 60, 0.2);
+        }
+        
+        .save-recipient {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .transfer-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .option-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        
+        .option-btn.active {
+            background: var(--pan-african-green);
+            color: white;
+            border-color: var(--pan-african-green);
+            box-shadow: 0 3px 8px rgba(56, 142, 60, 0.3);
+        }
+        
+        .transfer-btn {
+            background: var(--pan-african-yellow);
+            color: var(--dark);
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .transfer-btn:hover {
+            background: #ffb300;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 179, 0, 0.4);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 6rem 5%;
+            background: white;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--pan-african-yellow);
+            border-radius: 10px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            margin-top: -40px;
+            position: relative;
+            z-index: 2;
+            font-size: 2rem;
+            color: var(--pan-african-green);
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-content {
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        
+        .feature-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .feature-content p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--pan-african-green);
+            font-weight: 600;
+            text-decoration: none;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-link:hover {
+            gap: 12px;
+            color: var(--accent);
+        }
+        
+        /* How it Works */
+        .how-it-works {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--light) 0%, #e8f5e9 100%);
+            position: relative;
+        }
+        
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: calc(100% - 160px);
+            background: var(--pan-african-green);
+            opacity: 0.2;
+            border-radius: 10px;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 400px;
+            margin: 0 20px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--pan-african-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(56, 142, 60, 0.3);
+        }
+        
+        .step-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .step-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 5%;
+            background: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--pan-african-green);
+            opacity: 0.1;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-content {
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--pan-african-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .author-info h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+            position: relative;
+            z-index: 2;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 70%);
+            z-index: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem auto;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo-text {
+            font-family: 'Ubuntu', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .footer-logo-text span {
+            color: var(--pan-african-yellow);
+        }
+        
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--pan-african-yellow);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+        
+        .footer-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--pan-african-yellow);
+            border-radius: 10px;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--pan-african-yellow);
+            gap: 15px;
+        }
+        
+        .footer-links a i {
+            color: var(--pan-african-yellow);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* New pages styling */
+        .page {
+            display: none;
+            padding: 5rem 5%;
+            min-height: 80vh;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+        
+        .send-money-container, .bills-container, .loans-container, .confirmation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-full-row {
+            grid-column: span 2;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .input-group label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .input-group input, .input-group select, .input-group textarea {
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            background: #f9f9f9;
+        }
+        
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: var(--pan-african-green);
+            box-shadow: 0 0 0 2px rgba(56, 142, 60, 0.2);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 17px;
+            margin-top: 20px;
+            background: var(--pan-african-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: #2e7d32;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+        }
+        
+        /* AI Features */
+        .ai-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--ai-blue) 0%, var(--ai-purple) 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        .ai-section {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.05) 0%, rgba(156, 39, 176, 0.05) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid rgba(156, 39, 176, 0.1);
+        }
+        
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .ai-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--ai-blue) 0%, var(--ai-purple) 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .ai-recommendation {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--ai-blue);
+        }
+        
+        .ai-recommendation h4 {
+            margin-bottom: 10px;
+            color: var(--ai-blue);
+        }
+        
+        .ai-recommendation p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .ai-chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .chatbot-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--ai-blue) 0%, var(--ai-purple) 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .chatbot-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, var(--ai-blue) 0%, var(--ai-purple) 100%);
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f9f9f9;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+        }
+        
+        .message.user {
+            margin-left: auto;
+            background: var(--ai-blue);
+            color: white;
+            border-radius: 18px 18px 0 18px;
+        }
+        
+        .message.bot {
+            margin-right: auto;
+            background: white;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 18px 18px 18px 0;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 25px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+        
+        .chat-input button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--ai-blue);
+            color: white;
+            border: none;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        /* AI Recommendation Badge */
+        .ai-choice-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--ai-purple);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        /* AI-enhanced options */
+        .ai-recommended {
+            position: relative;
+            border: 2px solid var(--ai-purple);
+            box-shadow: 0 0 10px rgba(156, 39, 176, 0.2);
+        }
+        
+        /* Professional enhancements */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(27, 94, 32, 0.05);
+            border-radius: 8px;
+        }
+        
+        .security-badge i {
+            color: var(--pan-african-green);
+            font-size: 1.5rem;
+        }
+        
+        .professional-section {
+            background: white;
+            padding: 4rem 5%;
+            border-radius: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .compliance-logos {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .compliance-logo {
+            width: 100px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        .compliance-logo img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        
+        /* Enhanced form styling */
+        .form-header {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .form-header i {
+            color: var(--pan-african-green);
+            font-size: 1.8rem;
+        }
+        
+        .required {
+            color: var(--error);
+        }
+        
+        /* Loan System Styles */
+        .loan-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .loan-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .loan-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 30%;
+        }
+        
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            background: #f1f8e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: #388E3C;
+            font-weight: bold;
+            border: 2px solid #388E3C;
+            transition: all 0.3s ease;
+        }
+        
+        .loan-step.active .step-circle {
+            background: #388E3C;
+            color: white;
+        }
+        
+        .loan-step p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .loan-form-section {
+            display: none;
+        }
+        
+        .loan-form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .loan-purpose-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .purpose-card {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #eee;
+        }
+        
+        .purpose-card:hover, .purpose-card.active {
+            border-color: #388E3C;
+            background: rgba(56, 142, 60, 0.05);
+        }
+        
+        .purpose-card i {
+            font-size: 2.5rem;
+            color: #388E3C;
+            margin-bottom: 15px;
+        }
+        
+        .loan-summary {
+            background: #f1f8e9;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-value {
+            font-weight: 600;
+        }
+        
+        .loan-installments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .installment-option {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #eee;
+        }
+        
+        .installment-option:hover, .installment-option.active {
+            border-color: #388E3C;
+            background: rgba(56, 142, 60, 0.05);
+        }
+        
+        .installment-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #388E3C;
+            margin: 5px 0;
+        }
+        
+        .bank-recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .bank-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        
+        .bank-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .bank-logo {
+            width: 60px;
+            height: 60px;
+            background: #f1f8e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: #388E3C;
+            font-size: 1.5rem;
+        }
+        
+        .bank-features {
+            margin: 15px 0;
+        }
+        
+        .bank-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .eligibility-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: #f1f8e9;
+            font-size: 0.9rem;
+        }
+        
+        .eligibility-indicator.eligible {
+            background: rgba(56, 142, 60, 0.1);
+            color: #388E3C;
+        }
+        
+        .eligibility-indicator.not-eligible {
+            background: rgba(229, 57, 53, 0.1);
+            color: #e53935;
+        }
+        
+        .loan-action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .qualification-result {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .qualified {
+            background: rgba(56, 142, 60, 0.1);
+            border: 2px solid #388E3C;
+        }
+        
+        .not-qualified {
+            background: rgba(229, 57, 53, 0.1);
+            border: 2px solid #e53935;
+        }
+        
+        .result-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .qualified .result-icon {
+            color: #388E3C;
+        }
+        
+        .not-qualified .result-icon {
+            color: #e53935;
+        }
+        
+        .loan-details-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin: 20px 0;
+            border: 1px solid #eee;
+        }
+        
+        .loan-details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .loan-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #388E3C;
+        }
+        
+        .repayment-schedule {
+            margin-top: 30px;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .schedule-table th, .schedule-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schedule-table th {
+            background: #f9f9f9;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .deduction-info {
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .deduction-info i {
+            color: #388E3C;
+            margin-right: 10px;
+        }
+        
+        /* Currency Converter */
+        .converter-section {
+            padding: 6rem 5%;
+            background: white;
+        }
+        
+        .converter-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .converter-info {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .converter-info h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .converter-info p {
+            opacity: 0.9;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .converter-form {
+            padding: 3rem;
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .input-group label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .input-group input, .input-group select {
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            background: #f9f9f9;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--pan-african-green);
+            box-shadow: 0 0 0 2px rgba(56, 142, 60, 0.2);
+        }
+        
+        .amount-input {
+            position: relative;
+        }
+        
+        .amount-input span {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 15px;
+            color: #777;
+            font-weight: 500;
+        }
+        
+        .amount-input input {
+            padding-left: 40px;
+        }
+        
+        .converter-result {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px dashed var(--pan-african-green);
+        }
+        
+        .converter-result h3 {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .converted-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .converted-amount span {
+            color: var(--accent);
+        }
+        
+        .transfer-options-converter {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .transfer-option {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .transfer-option:hover {
+            border-color: var(--pan-african-green);
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .transfer-option.active {
+            border-color: var(--pan-african-green);
+            background: rgba(56, 142, 60, 0.05);
+            box-shadow: 0 5px 15px rgba(56, 142, 60, 0.1);
+        }
+        
+        .option-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--pan-african-green);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            margin: 0 auto 15px auto;
+            font-size: 1.2rem;
+        }
+        
+        .transfer-option h4 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .transfer-option p {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .transfer-option .fee {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .converter-btn {
+            width: 100%;
+            padding: 17px;
+            margin-top: 25px;
+        }
+        
+        /* Bill Payment Styles */
+        .bill-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .bill-category {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #eee;
+        }
+        
+        .bill-category:hover, .bill-category.active {
+            border-color: #388E3C;
+            background: rgba(56, 142, 60, 0.05);
+        }
+        
+        .bill-category i {
+            font-size: 2rem;
+            color: #388E3C;
+            margin-bottom: 15px;
+        }
+        
+        .bill-providers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .bill-provider {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .bill-provider:hover, .bill-provider.active {
+            border-color: #388E3C;
+            background: rgba(56, 142, 60, 0.05);
+        }
+        
+        .bill-provider img {
+            max-width: 80px;
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        
+        /* Confirmation Page */
+        .confirmation-container {
+            text-align: center;
+        }
+        
+        .confirmation-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(56, 142, 60, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3rem;
+            color: var(--success);
+        }
+        
+        .confirmation-details {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .status-processing {
+            background: rgba(33, 150, 243, 0.1);
+            color: var(--ai-blue);
+        }
+        
+        .status-completed {
+            background: rgba(56, 142, 60, 0.1);
+            color: var(--success);
+        }
+        
+        .confirmation-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        /* Transaction History */
+        .transaction-history {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .transaction-item:hover {
+            background: var(--light);
+        }
+        
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .transaction-icon.sent {
+            background: rgba(211, 47, 47, 0.1);
+            color: var(--pan-african-red);
+        }
+        
+        .transaction-icon.received {
+            background: rgba(56, 142, 60, 0.1);
+            color: var(--success);
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+        }
+        
+        .transaction-amount.sent {
+            color: var(--pan-african-red);
+        }
+        
+        .transaction-amount.received {
+            color: var(--success);
+        }
+        
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .toast.show {
+            opacity: 1;
+        }
+        
+        /* Receipt template */
+        .receipt-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .receipt {
+            background: white;
+            border-radius: 10px;
+            width: 400px;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .receipt-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .receipt-details {
+            margin: 20px 0;
+        }
+        
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .receipt-row.total {
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-top: 2px solid #333;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            
+            .hero-text {
+                text-align: center;
+                margin: 0 auto;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 4rem;
+            }
+            
+            .steps-container::before {
+                display: none;
+            }
+            
+            .converter-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .transfer-options-converter {
+                grid-template-columns: 1fr;
+            }
+            
+            .bill-categories {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+            
+            .confirmation-actions {
+                flex-direction: column;
+            }
+        }
+        
+        /* Accessibility status indicator */
+        .accessibility-status {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--dark);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .accessibility-status i {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        /* Error styling */
+        .error-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .input-group.error input,
+        .input-group.error select,
+        .input-group.error textarea {
+            border-color: var(--error);
+        }
+        
+        .input-group.error .error-message {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Accessibility Controls -->
+    <button class="high-contrast-btn" id="contrast-toggle">High Contrast Mode</button>
+    <div class="accessibility-status" id="accessibility-status">
+        <i class="fas fa-universal-access"></i>
+        <span>Screen Reader Ready</span>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Recipient saved to favorites</span>
+    </div>
+    
+    <!-- Receipt Container -->
+    <div class="receipt-container" id="receipt-container">
+        <div class="receipt" id="receipt">
+            <div class="receipt-header">
+                <div class="logo">
+                    <div class="logo-icon" aria-hidden="true"></div>
+                    <div class="logo-text">BET<span>Pay</span></div>
+                </div>
+                <h2 class="receipt-title">Transaction Receipt</h2>
+                <div>TX-7890-2023-ABCD</div>
+            </div>
+            
+            <div class="receipt-details">
+                <div class="receipt-row">
+                    <span>Date:</span>
+                    <span id="receipt-date">October 31, 2023</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Sender:</span>
+                    <span id="receipt-sender">John Doe</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Recipient:</span>
+                    <span id="receipt-recipient">Kwame Mensah</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Recipient Account:</span>
+                    <span id="receipt-account">+233 55 123 4567</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Amount Sent:</span>
+                    <span id="receipt-amount">$250.00 USD</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Transfer Fee:</span>
+                    <span id="receipt-fee">$0.50</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Total:</span>
+                    <span id="receipt-total">$250.50</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Status:</span>
+                    <span class="status-badge status-completed">Completed</span>
+                </div>
+                <div class="receipt-row total">
+                    <span>Amount Received:</span>
+                    <span id="receipt-received">₦195,000.00</span>
+                </div>
+            </div>
+            
+            <div class="security-badge">
+                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                <div>Secured by BETPay AI - Transaction ID: TX-7890-2023-ABCD</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true"></div>
+                <div class="logo-text">BET<span>Pay</span> <span class="ai-badge">AI</span></div>
+            </div>
+            <div class="nav-links" role="navigation" aria-label="Main Navigation">
+                <a href="#" class="nav-link active" data-page="home" aria-current="page">Home</a>
+                <a href="#" class="nav-link" data-page="send-money">Send Money</a>
+                <a href="#" class="nav-link" data-page="bills">Pay Bills</a>
+                <a href="#" class="nav-link" data-page="loans">Loans</a>
+                <a href="#" class="nav-link" data-page="testimonials">Our Users</a>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-outline" aria-label="Log in to your account">Log In</button>
+                <button class="btn btn-primary" aria-label="Sign up for a new account">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <main id="main-content">
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>AI-Powered Financial Inclusion for the <span>African Diaspora</span></h1>
+                        <p>BETPay revolutionizes cross-border payments with AI-driven instant transfers, multi-currency support, and intelligent bill payments - saving you time and up to 80% in fees.</p>
+                        <div class="security-badge">
+                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                            <div>Bank-Level Security | PCI DSS Compliant | AI Fraud Detection</div>
+                        </div>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary btn-lg" aria-label="Download our mobile app"><i class="fas fa-download" aria-hidden="true"></i> Download App</button>
+                            <button class="btn btn-outline btn-lg" aria-label="Watch our product demo"><i class="fas fa-play-circle" aria-hidden="true"></i> Watch Demo</button>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="phone-mockup" aria-hidden="true">
+                            <div class="phone-screen">
+                                <div class="app-header">
+                                    <div class="app-logo">BETPay AI</div>
+                                    <i class="fas fa-bell" style="color: white;" aria-hidden="true"></i>
+                                </div>
+                                <div class="app-balance">
+                                    <h3>Total Balance</h3>
+                                    <h2>$1,284.50</h2>
+                                </div>
+                                
+                                <!-- Quick Send Section -->
+                                <div class="quick-send-section">
+                                    <div class="quick-send-title">
+                                        <i class="fas fa-star"></i> Quick Send to Favorites
+                                    </div>
+                                    <div class="favorites-container">
+                                        <div class="favorite-recipient" data-name="Kwame Mensah" data-phone="+233551234567">
+                                            <div class="favorite-avatar">K</div>
+                                            <div class="favorite-name">Kwame</div>
+                                        </div>
+                                        <div class="favorite-recipient" data-name="Amina Diallo" data-phone="+221781234567">
+                                            <div class="favorite-avatar">A</div>
+                                            <div class="favorite-name">Amina</div>
+                                        </div>
+                                        <div class="favorite-recipient" data-name="Chinedu Okonkwo" data-phone="+2348123456789">
+                                            <div class="favorite-avatar">C</div>
+                                            <div class="favorite-name">Chinedu</div>
+                                        </div>
+                                        <div class="favorite-recipient" data-name="Nia Johnson" data-phone="+254712345678">
+                                            <div class="favorite-avatar">N</div>
+                                            <div class="favorite-name">Nia</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="app-actions">
+                                    <div class="app-action">
+                                        <div class="app-icon" aria-hidden="true"><i class="fas fa-paper-plane" aria-hidden="true"></i></div>
+                                        <div>Send</div>
+                                    </div>
+                                    <div class="app-action">
+                                        <div class="app-icon" aria-hidden="true"><i class="fas fa-download" aria-hidden="true"></i></div>
+                                        <div>Receive</div>
+                                    </div>
+                                    <div class="app-action">
+                                        <div class="app-icon" aria-hidden="true"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+                                        <div>Bills</div>
+                                    </div>
+                                    <div class="app-action">
+                                        <div class="app-icon" aria-hidden="true"><i class="fas fa-robot" aria-hidden="true"></i></div>
+                                        <div>AI Assist</div>
+                                    </div>
+                                </div>
+                                <div class="app-transfer">
+                                    <div class="transfer-title">Send Money</div>
+                                    <div class="transfer-form">
+                                        <div class="form-group">
+                                            <label for="recipient-name">Recipient</label>
+                                            <input type="text" id="recipient-name" placeholder="Name or phone number" aria-required="true">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="transfer-amount">Amount</label>
+                                            <input type="text" id="transfer-amount" placeholder="0.00" aria-required="true">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="transfer-currency">Currency</label>
+                                            <select id="transfer-currency" aria-required="true">
+                                                <option>USD - US Dollar</option>
+                                                <option>EUR - Euro</option>
+                                                <option>GBP - British Pound</option>
+                                                <option>NGN - Nigerian Naira</option>
+                                                <option>GHS - Ghanaian Cedi</option>
+                                                <option>KES - Kenyan Shilling</option>
+                                            </select>
+                                        </div>
+                                        <div class="save-recipient">
+                                            <input type="checkbox" id="save-recipient">
+                                            <label for="save-recipient">Save as favorite</label>
+                                        </div>
+                                        <div class="transfer-options">
+                                            <div class="option-btn active" role="button" tabindex="0" aria-label="Instant transfer option, selected">
+                                                <div class="ai-choice-badge">AI CHOICE</div>
+                                                Instant ($1.50)
+                                            </div>
+                                            <div class="option-btn" role="button" tabindex="0" aria-label="24 hours transfer option">
+                                                24hrs ($0.50)
+                                            </div>
+                                        </div>
+                                        <button class="transfer-btn" aria-label="Send money">Send Money</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sr-only">App interface showing account balance and money transfer options</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Features Section -->
+            <section class="features">
+                <div class="section-header">
+                    <h2 class="section-title">AI-Powered Financial Solutions</h2>
+                    <p class="section-subtitle">Our AI technology enhances every aspect of your financial experience</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>AI-Powered Recommendations</h3>
+                            <p>Intelligent suggestions for transfer methods, savings strategies, and financial decisions based on your behavior and preferences.</p>
+                            <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Predictive Analytics</h3>
+                            <p>AI analyzes currency trends and your transaction patterns to predict optimal times for transfers and conversions.</p>
+                            <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Personalized Financial Assistant</h3>
+                            <p>Meet Amani, your AI financial assistant that provides tailored advice and answers your financial questions 24/7.</p>
+                            <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Currency Converter -->
+            <section class="converter-section">
+                <div class="section-header">
+                    <h2 class="section-title">AI-Powered Currency Converter</h2>
+                    <p class="section-subtitle">Intelligent predictions for optimal currency conversion times</p>
+                </div>
+                <div class="converter-container">
+                    <div class="converter-info">
+                        <h2>Save Up To 80% On Fees</h2>
+                        <p>Our AI analyzes market trends to suggest the best times to convert currencies, maximizing your transfer value.</p>
+                        <div class="ai-recommendation">
+                            <h4><i class="fas fa-bolt" aria-hidden="true"></i> AI Recommendation</h4>
+                            <p>Based on your transaction history to Nigeria, our AI recommends converting USD to NGN on Wednesdays to get 1.5% better rates on average.</p>
+                        </div>
+                    </div>
+                    <div class="converter-form">
+                        <h3 class="form-title">Currency Converter</h3>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="from-currency">Send From</label>
+                                <select id="from-currency">
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="CAD">CAD - Canadian Dollar</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="to-currency">Send To</label>
+                                <select id="to-currency">
+                                    <option value="NGN">NGN - Nigerian Naira</option>
+                                    <option value="GHS">GHS - Ghanaian Cedi</option>
+                                    <option value="KES">KES - Kenyan Shilling</option>
+                                    <option value="ZAR">ZAR - South African Rand</option>
+                                    <option value="XOF">XOF - CFA Franc</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group amount-input">
+                                <label for="amount">Amount to Send ($)</label>
+                                <span id="from-currency-symbol">$</span>
+                                <input type="number" id="amount" value="100" min="1" aria-describedby="fee-info">
+                            </div>
+                            <div class="input-group">
+                                <label>Recipient Gets</label>
+                                <div class="converter-result">
+                                    <h3>Recipient will receive</h3>
+                                    <div class="converted-amount"><span id="converted-amount">₦</span> <span id="converted-value">78,500</span></div>
+                                    <div id="fee-info" style="font-size: 0.9rem; color: #666; margin-top: 10px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="transfer-options-converter">
+                            <div class="transfer-option active ai-recommended" data-fee="1.50" data-speed="instant" role="button" tabindex="0" aria-label="Instant Transfer option, selected">
+                                <div class="ai-choice-badge">AI CHOICE</div>
+                                <div class="option-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                                <h4>Instant Transfer</h4>
+                                <p>Funds arrive in minutes</p>
+                                <p class="fee">Fee: $1.50</p>
+                            </div>
+                            <div class="transfer-option" data-fee="0.50" data-speed="standard" role="button" tabindex="0" aria-label="Standard Transfer option">
+                                <div class="option-icon" aria-hidden="true"><i class="fas fa-clock"></i></div>
+                                <h4>Standard Transfer</h4>
+                                <p>Funds arrive in 24 hours</p>
+                                <p class="fee">Fee: $0.50</p>
+                            </div>
+                        </div>
+                        <div class="ai-prediction">
+                            <i class="fas fa-chart-line" aria-hidden="true"></i>
+                            <div class="ai-prediction-content">
+                                <h4>AI Prediction</h4>
+                                <p>Our AI predicts rates will improve by 0.8% in the next 6 hours. Schedule transfer for later to save $0.80.</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary converter-btn" aria-label="Send money now">Send Money Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="how-it-works">
+                <div class="section-header">
+                    <h2 class="section-title">How BETPay AI Works</h2>
+                    <p class="section-subtitle">Our AI-enhanced process makes financial management effortless</p>
+                </div>
+                <div class="steps-container">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>AI-Powered Insights</h3>
+                        <p>Our AI analyzes your financial patterns and provides personalized recommendations for transfers, savings, and bill payments.</p>
+                        <p>Receive alerts for optimal transfer times and currency conversion opportunities.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Smart Execution</h3>
+                        <p>Execute transactions with AI-enhanced fraud detection and optimized routing to minimize costs and maximize speed.</p>
+                        <p>Automatic currency conversion at the best possible rates.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Continuous Optimization</h3>
+                        <p>Our AI learns from your behavior to continuously improve recommendations and identify new savings opportunities.</p>
+                        <p>Automated savings and investment suggestions based on your goals.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="testimonials">
+                <div class="section-header">
+                    <h2 class="section-title">Trusted by the Diaspora</h2>
+                    <p class="section-subtitle">Hear from users who are transforming how they support families back home</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The AI assistant saved me $300 last quarter by optimizing my transfer schedule and alerting me to better currency rates. It's like having a personal financial advisor!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-hidden="true">N</div>
+                            <div class="author-info">
+                                <h4>Nneka Okonkwo</h4>
+                                <p>Lagos → Toronto, Canada</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The AI fraud detection saved me from a $500 fraudulent transaction. I received an alert within seconds and was able to stop the transfer immediately."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-hidden="true">K</div>
+                            <div class="author-info">
+                                <h4>Kwame Asante</h4>
+                                <p>Accra → London, UK</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The AI savings advisor helped me build an emergency fund for my family in Ghana without changing my spending habits. It finds money I didn't know I could save!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-hidden="true">A</div>
+                            <div class="author-info">
+                                <h4>Amara Diallo</h4>
+                                <p>Dakar → Paris, France</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "I've never had a more seamless experience sending money to my family in Kenya. The AI recommendations have saved me hundreds in fees!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-hidden="true">J</div>
+                            <div class="author-info">
+                                <h4>Jabari Odhiambo</h4>
+                                <p>Nairobi → Chicago, USA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "As a student sending money home to Nigeria, BETPay's AI has helped me stretch my limited budget further with smart transfer timing."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-hidden="true">C</div>
+                            <div class="author-info">
+                                <h4>Chiamaka Nwosu</h4>
+                                <p>Abuja → Melbourne, Australia</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The loan recommendations based on my transaction history helped me get a better interest rate for my small business in Ghana."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-hidden="true">K</div>
+                            <div class="author-info">
+                                <h4>Kofi Ampofo</h4>
+                                <p>Kumasi → Berlin, Germany</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta">
+                <h2>Join the AI Financial Revolution</h2>
+                <p>Experience the future of diaspora finance with our AI-powered platform designed specifically for African communities worldwide.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-lg" aria-label="Download on the App Store"><i class="fab fa-apple" aria-hidden="true"></i> App Store</button>
+                    <button class="btn btn-outline btn-lg" aria-label="Download on Google Play"><i class="fab fa-google-play" aria-hidden="true"></i> Google Play</button>
+                </div>
+            </section>
+        </section>
+
+        <!-- Send Money Page -->
+        <section id="send-money-page" class="page">
+            <div class="send-money-container">
+                <h2 class="page-title">Send Money to Africa</h2>
+                <div class="form-header">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    <div>Secure and instant transfers to over 15 African countries</div>
+                </div>
+                
+                <div class="ai-recommendation">
+                    <h4><i class="fas fa-robot" aria-hidden="true"></i> AI Transfer Assistant</h4>
+                    <p>Based on your previous transfers to Ghana, our AI recommends using Standard Transfer to save $1.00. Your recipient typically doesn't access funds until 2 days after transfer.</p>
+                </div>
+                
+                <form id="send-money-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="sender-country">Your Country <span class="required">*</span></label>
+                            <select id="sender-country" required>
+                                <option value="">Select your country</option>
+                                <option>United States</option>
+                                <option>United Kingdom</option>
+                                <option>Canada</option>
+                                <option>France</option>
+                                <option>Germany</option>
+                            </select>
+                            <div class="error-message">Please select your country</div>
+                        </div>
+                        <div class="input-group">
+                            <label for="recipient-country">Recipient Country <span class="required">*</span></label>
+                            <select id="recipient-country" required>
+                                <option value="">Select recipient country</option>
+                                <option>Nigeria</option>
+                                <option selected>Ghana</option>
+                                <option>Kenya</option>
+                                <option>South Africa</option>
+                                <option>Senegal</option>
+                            </select>
+                            <div class="error-message">Please select recipient country</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="recipient-name">Recipient Full Name <span class="required">*</span></label>
+                            <input type="text" id="recipient-name" placeholder="Enter recipient's full name" required>
+                            <div class="error-message">Please enter recipient name</div>
+                        </div>
+                        <div class="input-group">
+                            <label for="recipient-phone">Recipient Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="recipient-phone" placeholder="Enter phone number with country code" required>
+                            <div class="error-message">Please enter valid phone number</div>
+                        </div>
+                    </div>
+                    
+                    <div class="save-recipient" style="margin-bottom: 20px;">
+                        <input type="checkbox" id="save-recipient-form">
+                        <label for="save-recipient-form">Save recipient to favorites</label>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="send-amount">Amount to Send ($) <span class="required">*</span></label>
+                            <input type="number" id="send-amount" placeholder="Enter amount" min="10" max="5000" required>
+                            <div class="error-message">Please enter an amount between $10 and $5000</div>
+                        </div>
+                        <div class="input-group">
+                            <label for="transfer-speed">Transfer Speed <span class="required">*</span></label>
+                            <select id="transfer-speed" required>
+                                <option value="">Select transfer speed</option>
+                                <option>Instant (Arrives in minutes) - $1.50 fee</option>
+                                <option selected>Standard (Arrives in 24 hours) - $0.50 fee</option>
+                            </select>
+                            <div class="error-message">Please select transfer speed</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="payment-method">Payment Method <span class="required">*</span></label>
+                            <select id="payment-method" required>
+                                <option value="">Select payment method</option>
+                                <option>Bank Account</option>
+                                <option>Credit/Debit Card</option>
+                                <option>BETPay Wallet</option>
+                            </select>
+                            <div class="error-message">Please select payment method</div>
+                        </div>
+                        <div class="input-group">
+                            <label for="transfer-purpose">Purpose of Transfer <span class="required">*</span></label>
+                            <select id="transfer-purpose" required>
+                                <option value="">Select purpose</option>
+                                <option>Family Support</option>
+                                <option>Bill Payment</option>
+                                <option>Business Payment</option>
+                                <option>Gift</option>
+                            </select>
+                            <div class="error-message">Please select purpose</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="withdrawal-method">Withdrawal Method</label>
+                            <select id="withdrawal-method">
+                                <option value="">Select withdrawal method</option>
+                                <option value="bank">Bank Transfer</option>
+                                <option value="ewallet">E-Wallet Voucher</option>
+                                <option value="mobile">Mobile Money</option>
+                            </select>
+                        </div>
+                        <div class="input-group" id="bank-selection" style="display: none;">
+                            <label for="bank-name">Select Bank</label>
+                            <select id="bank-name">
+                                <option value="">Select bank</option>
+                                <option value="absa">ABSA</option>
+                                <option value="capitec">Capitec</option>
+                                <option value="nedbank">Nedbank</option>
+                                <option value="fnb">FNB</option>
+                                <option value="tymebank">TymeBank</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row form-full-row">
+                        <div class="input-group">
+                            <label for="special-instructions">Special Instructions (Optional)</label>
+                            <textarea id="special-instructions" placeholder="Any special instructions for this transfer"></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="submit-btn" id="send-money-btn">Send Money Now</button>
+                </form>
+                
+                <div class="ai-recommendation" style="margin-top: 30px;">
+                    <h4><i class="fas fa-shield-alt" aria-hidden="true"></i> AI Fraud Detection</h4>
+                    <p>Our AI is monitoring this transaction for suspicious patterns. You'll receive immediate alerts if anything unusual is detected.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Send Money Confirmation Page -->
+        <section id="send-confirmation-page" class="page">
+            <div class="confirmation-container">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 class="page-title">Transfer Successful!</h2>
+                <p>Your money has been sent successfully. Below are your transaction details:</p>
+                
+                <div class="confirmation-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Transaction ID:</span>
+                        <span class="detail-value">TX-7890-2023-ABCD</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Voucher Number:</span>
+                        <span class="detail-value">V-2023-112233</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Amount Sent:</span>
+                        <span class="detail-value">$250.00 USD</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Recipient Name:</span>
+                        <span class="detail-value">Kwame Mensah</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Recipient Account:</span>
+                        <span class="detail-value">+233 55 123 4567</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Delivery Method:</span>
+                        <span class="detail-value">Mobile Money</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Estimated Delivery:</span>
+                        <span class="detail-value">Within 24 hours</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Transaction Fee:</span>
+                        <span class="detail-value">$0.50</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Account Used:</span>
+                        <span class="detail-value">•••• 1234 (Checking)</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Status:</span>
+                        <span class="status-badge status-processing">Processing</span>
+                    </div>
+                </div>
+                
+                <div class="confirmation-actions">
+                    <button class="btn btn-primary" id="track-transaction">
+                        <i class="fas fa-map-marker-alt"></i> Track Transaction
+                    </button>
+                    <button class="btn btn-outline" id="new-transfer">
+                        <i class="fas fa-paper-plane"></i> New Transfer
+                    </button>
+                    <button class="btn btn-outline" id="download-receipt">
+                        <i class="fas fa-download"></i> Download Receipt
+                    </button>
+                </div>
+                
+                <div class="transaction-history">
+                    <div class="transaction-header">
+                        <h3>Recent Transactions</h3>
+                        <a href="#">View All</a>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon sent">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <div>
+                                <div>Kwame Mensah</div>
+                                <small>Today, 10:30 AM</small>
+                            </div>
+                        </div>
+                        <div class="transaction-amount sent">-$250.00</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon received">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div>
+                                <div>Salary Deposit</div>
+                                <small>Oct 28, 10:30 AM</small>
+                            </div>
+                        </div>
+                        <div class="transaction-amount received">+$2,500.00</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon sent">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <div>
+                                <div>Amina Diallo</div>
+                                <small>Oct 26, 2:15 PM</small>
+                            </div>
+                        </div>
+                        <div class="transaction-amount sent">-$150.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pay Bills Page -->
+        <section id="bills-page" class="page">
+            <div class="bills-container">
+                <h2 class="page-title">Pay Bills Across Africa</h2>
+                <div class="form-header">
+                    <i class="fas fa-file-invoice-dollar" aria-hidden="true"></i>
+                    <div>Pay utility bills, internet, TV subscriptions and more across Africa</div>
+                </div>
+                
+                <div class="ai-recommendation">
+                    <h4><i class="fas fa-robot" aria-hidden="true"></i> AI Bill Assistant</h4>
+                    <p>Based on your payment history, our AI detected that you could save 15% by switching to a different internet provider in Ghana.</p>
+                </div>
+                
+                <div class="bill-categories">
+                    <div class="bill-category active" data-category="utilities" role="button" tabindex="0" aria-label="Utilities category, selected">
+                        <i class="fas fa-bolt" aria-hidden="true"></i>
+                        <h4>Utilities</h4>
+                        <p>Electricity, Water, Gas</p>
+                    </div>
+                    <div class="bill-category" data-category="internet" role="button" tabindex="0" aria-label="Internet category">
+                        <i class="fas fa-wifi" aria-hidden="true"></i>
+                        <h4>Internet</h4>
+                        <p>Broadband, Mobile Data</p>
+                    </div>
+                    <div class="bill-category" data-category="tv" role="button" tabindex="0" aria-label="TV and Streaming category">
+                        <i class="fas fa-tv" aria-hidden="true"></i>
+                        <h4>TV & Streaming</h4>
+                        <p>Cable, Satellite, Streaming</p>
+                    </div>
+                    <div class="bill-category" data-category="education" role="button" tabindex="0" aria-label="Education category">
+                        <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                        <h4>Education</h4>
+                        <p>School Fees, University</p>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="bill-country">Select Country <span class="required">*</span></label>
+                        <select id="bill-country" required>
+                            <option value="">Select country</option>
+                            <option>Nigeria</option>
+                            <option>Ghana</option>
+                            <option>Kenya</option>
+                            <option>South Africa</option>
+                            <option>Senegal</option>
+                        </select>
+                        <div class="error-message">Please select a country</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="bill-provider">Select Service Provider <span class="required">*</span></label>
+                        <select id="bill-provider" required>
+                            <option value="">Select provider</option>
+                            <option>MTN Nigeria</option>
+                            <option>Airtel Nigeria</option>
+                            <option>Glo Nigeria</option>
+                            <option>DSTV Nigeria</option>
+                        </select>
+                        <div class="error-message">Please select a provider</div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="account-number">Account Number <span class="required">*</span></label>
+                        <input type="text" id="account-number" placeholder="Enter account number" required>
+                        <div class="error-message">Please enter account number</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="bill-amount">Amount to Pay ($) <span class="required">*</span></label>
+                        <input type="number" id="bill-amount" placeholder="Enter amount" min="1" required>
+                        <div class="error-message">Please enter a valid amount</div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="bill-payment-method">Payment Method <span class="required">*</span></label>
+                        <select id="bill-payment-method" required>
+                            <option value="">Select payment method</option>
+                            <option>Bank Account</option>
+                            <option>Credit/Debit Card</option>
+                            <option>BETPay Wallet</option>
+                        </select>
+                        <div class="error-message">Please select payment method</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="payment-frequency">Payment Frequency</label>
+                        <select id="payment-frequency">
+                            <option>One-time Payment</option>
+                            <option>Monthly Auto-pay</option>
+                            <option>Quarterly Auto-pay</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="ai-recommendation">
+                    <h4><i class="fas fa-percentage" aria-hidden="true"></i> Potential Savings</h4>
+                    <p>Our AI found a special promotion: Pay 3 months of internet in advance and save 10% on your bill. Would you like to apply this offer?</p>
+                </div>
+                
+                <button type="button" class="submit-btn" id="pay-bill-btn">Pay Bill Now</button>
+            </div>
+        </section>
+
+        <!-- Bill Payment Confirmation Page -->
+        <section id="bill-confirmation-page" class="page">
+            <div class="confirmation-container">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 class="page-title">Bill Payment Successful!</h2>
+                <p>Your bill payment has been processed successfully. Below are your transaction details:</p>
+                
+                <div class="confirmation-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Transaction ID:</span>
+                        <span class="detail-value">TX-2023-98765</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Voucher Number:</span>
+                        <span class="detail-value">V-2023-445566</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Service Provider:</span>
+                        <span class="detail-value">MTN Nigeria</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Account Number:</span>
+                        <span class="detail-value">NGN-11223344</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Amount Paid:</span>
+                        <span class="detail-value">$45.00 USD</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Payment Method:</span>
+                        <span class="detail-value">Credit Card (•••• 5678)</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Transaction Fee:</span>
+                        <span class="detail-value">$0.75</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Payment Frequency:</span>
+                        <span class="detail-value">One-time Payment</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Status:</span>
+                        <span class="status-badge status-completed">Completed</span>
+                    </div>
+                </div>
+                
+                <div class="confirmation-actions">
+                    <button class="btn btn-primary" id="new-bill">
+                        <i class="fas fa-file-invoice-dollar"></i> New Bill Payment
+                    </button>
+                    <button class="btn btn-outline" id="download-bill-receipt">
+                        <i class="fas fa-download"></i> Download Receipt
+                    </button>
+                </div>
+                
+                <div class="transaction-history">
+                    <div class="transaction-header">
+                        <h3>Recent Bill Payments</h3>
+                        <a href="#">View All</a>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon sent">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div>
+                                <div>MTN Nigeria</div>
+                                <small>Today, 11:45 AM</small>
+                            </div>
+                        </div>
+                        <div class="transaction-amount sent">-$45.00</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon sent">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div>
+                                <div>DSTV Subscription</div>
+                                <small>Oct 25, 3:20 PM</small>
+                            </div>
+                        </div>
+                        <div class="transaction-amount sent">-$60.00</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-icon sent">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div>
+                                <div>University Fees</div>
+                                <small>Oct 15, 9:15 AM</small>
+                            </div>
+                        </div>
+                        <div class="transaction-amount sent">-$350.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loans Page -->
+        <section id="loans-page" class="page">
+            <div class="loans-container">
+                <h2 class="page-title">AI-Powered Loans for the African Diaspora</h2>
+                
+                <div class="ai-recommendation">
+                    <div class="ai-header">
+                        <div class="ai-icon" aria-hidden="true">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Smart Loan Recommendations</h3>
+                    </div>
+                    <p>Our AI analyzes your financial profile to recommend the best loan options with optimal repayment terms. Based on your transaction history, you qualify for competitive interest rates.</p>
+                </div>
+                
+                <div class="loan-steps" aria-label="Loan application steps">
+                    <div class="loan-step active">
+                        <div class="step-circle">1</div>
+                        <p>Loan Details</p>
+                    </div>
+                    <div class="loan-step">
+                        <div class="step-circle">2</div>
+                        <p>Eligibility</p>
+                    </div>
+                    <div class="loan-step">
+                        <div class="step-circle">3</div>
+                        <p>Confirmation</p>
+                    </div>
+                </div>
+                
+                <!-- Step 1: Loan Details -->
+                <div id="loan-details" class="loan-form-section active" aria-labelledby="loan-details-heading">
+                    <h3 id="loan-details-heading">Select Loan Purpose</h3>
+                    <p>Choose the purpose of your loan to get personalized recommendations</p>
+                    
+                    <div class="loan-purpose-cards">
+                        <div class="purpose-card active" data-purpose="education" role="button" tabindex="0" aria-label="Education Loan, selected">
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                            <h4>Education Loan</h4>
+                            <p>For tuition, books, and school expenses</p>
+                        </div>
+                        <div class="purpose-card" data-purpose="business" role="button" tabindex="0" aria-label="Small Business Loan">
+                            <i class="fas fa-briefcase" aria-hidden="true"></i>
+                            <h4>Small Business</h4>
+                            <p>Start or grow your business</p>
+                        </div>
+                        <div class="purpose-card" data-purpose="grocery" role="button" tabindex="0" aria-label="Quick Grocery Loan">
+                            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                            <h4>Quick Grocery</h4>
+                            <p>For immediate household needs</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="loan-amount">Loan Amount ($) <span class="required">*</span></label>
+                            <input type="number" id="loan-amount" placeholder="Enter amount" min="100" max="5000" required>
+                            <div class="error-message">Please enter an amount between $100 and $5000</div>
+                        </div>
+                        <div class="input-group">
+                            <label for="repayment-period">Repayment Period <span class="required">*</span></label>
+                            <select id="repayment-period" required>
+                                <option value="">Select period</option>
+                                <option value="3">3 months</option>
+                                <option value="6">6 months</option>
+                                <option value="9">9 months</option>
+                                <option value="12">12 months</option>
+                            </select>
+                            <div class="error-message">Please select repayment period</div>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-summary">
+                        <h4>Loan Estimate</h4>
+                        <div class="summary-item">
+                            <span>Loan Amount:</span>
+                            <span class="summary-value" id="summary-amount">$0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Interest Rate:</span>
+                            <span class="summary-value" id="summary-rate">8.5%</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Estimated Monthly Payment:</span>
+                            <span class="summary-value" id="summary-payment">$0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Total Repayment:</span>
+                            <span class="summary-value" id="summary-total">$0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-action-buttons">
+                        <button class="btn btn-outline" id="reset-loan">Reset</button>
+                        <button class="btn btn-primary" id="next-to-eligibility">Next: Check Eligibility</button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Eligibility Check -->
+                <div id="eligibility-check" class="loan-form-section" aria-labelledby="eligibility-heading">
+                    <h3 id="eligibility-heading">Financial Information</h3>
+                    <p>Help us understand your financial situation to determine your eligibility</p>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="monthly-income">Monthly Income ($) <span class="required">*</span></label>
+                            <input type="number" id="monthly-income" placeholder="Enter your monthly income" min="500" required>
+                            <div class="error-message">Please enter a valid monthly income</div>
+                        </div>
+                        <div class="input-group">
+                            <label for="employment-status">Employment Status <span class="required">*</span></label>
+                            <select id="employment-status" required>
+                                <option value="">Select status</option>
+                                <option>Employed Full-time</option>
+                                <option>Employed Part-time</option>
+                                <option>Self-Employed</option>
+                                <option>Student</option>
+                                <option>Unemployed</option>
+                            </select>
+                            <div class="error-message">Please select employment status</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="account-number-loan">Bank Account Number <span class="required">*</span></label>
+                            <input type="text" id="account-number-loan" placeholder="Enter your account number" required>
+                            <div class="error-message">Please enter account number</div>
+                        </div>
+                        <div class="input-group">
+                            <label for="bank-name-loan">Bank Name <span class="required">*</span></label>
+                            <select id="bank-name-loan" required>
+                                <option value="">Select your bank</option>
+                                <option>ABSABank</option>
+                                <option>Standard Bank</option>
+                                <option>First National Bank</option>
+                                <option>Capitec Bank</option>
+                                <option>Nedbank</option>
+                            </select>
+                            <div class="error-message">Please select your bank</div>
+                        </div>
+                    </div>
+                    
+                    <div id="qualification-result" class="qualification-result" aria-live="polite">
+                        <!-- Results will be displayed here -->
+                    </div>
+                    
+                    <div class="ai-recommendation">
+                        <div class="ai-header">
+                            <div class="ai-icon" aria-hidden="true">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3>AI Recommendation</h3>
+                        </div>
+                        <p>Based on your financial profile, our AI suggests considering a smaller loan amount or longer repayment period to increase your approval chances and reduce monthly burden.</p>
+                    </div>
+                    
+                    <div class="loan-action-buttons">
+                        <button class="btn btn-outline" id="back-to-details">Back</button>
+                        <button class="btn btn-primary" id="next-to-confirm">Next: Confirm Loan</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Loan Confirmation -->
+                <div id="loan-confirmation" class="loan-form-section" aria-labelledby="confirmation-heading">
+                    <div class="qualification-result qualified">
+                        <i class="fas fa-check-circle result-icon" aria-hidden="true"></i>
+                        <h3>Congratulations! You're Approved</h3>
+                        <p>Your loan application has been pre-approved by our AI system</p>
+                    </div>
+                    
+                    <div class="loan-details-card">
+                        <div class="loan-details-header">
+                            <div>
+                                <h4>Education Loan</h4>
+                                <p>For tuition and educational expenses</p>
+                            </div>
+                            <div class="loan-amount" id="final-amount">$1,500</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Interest Rate</label>
+                                <input type="text" value="8.5%" readonly>
+                            </div>
+                            <div class="input-group">
+                                <label>Repayment Period</label>
+                                <input type="text" value="6 months" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Monthly Payment</label>
+                                <input type="text" id="final-payment" value="$265.42" readonly>
+                            </div>
+                            <div class="input-group">
+                                <label>First Payment Date</label>
+                                <input type="text" value="April 15, 2025" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="repayment-schedule">
+                            <h4>Repayment Schedule</h4>
+                            <table class="schedule-table" aria-label="Loan repayment schedule">
+                                <thead>
+                                    <tr>
+                                        <th>Payment Date</th>
+                                        <th>Amount</th>
+                                        <th>Principal</th>
+                                        <th>Interest</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>April 15, 2025</td>
+                                        <td>$265.42</td>
+                                        <td>$245.42</td>
+                                        <td>$20.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>May 15, 2025</td>
+                                        <td>$265.42</td>
+                                        <td>$247.25</td>
+                                        <td>$18.17</td>
+                                    </tr>
+                                    <tr>
+                                        <td>June 15, 2025</td>
+                                        <td>$265.42</td>
+                                        <td>$249.10</td>
+                                        <td>$16.32</td>
+                                    </tr>
+                                    <tr>
+                                        <td>July 15, 2025</td>
+                                        <td>$265.42</td>
+                                        <td>$250.97</td>
+                                        <td>$14.45</td>
+                                    </tr>
+                                    <tr>
+                                        <td>August 15, 2025</td>
+                                        <td>$265.42</td>
+                                        <td>$252.85</td>
+                                        <td>$12.57</td>
+                                    </tr>
+                                    <tr>
+                                        <td>September 15, 2025</td>
+                                        <td>$265.42</td>
+                                        <td>$254.75</td>
+                                        <td>$10.67</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="deduction-info">
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                            Your monthly payments will be automatically deducted from your account ending in <strong>•••• 1234</strong> on the 15th of each month.
+                        </div>
+                    </div>
+                    
+                    <div class="bank-recommendations">
+                        <div class="bank-card">
+                            <div class="bank-logo" aria-hidden="true">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <h4>Pan African Bank</h4>
+                            <div class="bank-features">
+                                <div class="bank-feature">
+                                    <i class="fas fa-percentage" aria-hidden="true"></i>
+                                    <span>Interest Rate: 7.9%</span>
+                                </div>
+                                <div class="bank-feature">
+                                    <i class="fas fa-clock" aria-hidden="true"></i>
+                                    <span>Processing: 24-48 hours</span>
+                                </div>
+                                <div class="bank-feature">
+                                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                    <span>No collateral needed</span>
+                                </div>
+                            </div>
+                            <div class="eligibility-indicator eligible">
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <span>You qualify for this option</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-card">
+                            <div class="bank-logo" aria-hidden="true">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <h4>Diaspora Finance Group</h4>
+                            <div class="bank-features">
+                                <div class="bank-feature">
+                                    <i class="fas fa-percentage" aria-hidden="true"></i>
+                                    <span>Interest Rate: 8.2%</span>
+                                </div>
+                                <div class="bank-feature">
+                                    <i class="fas fa-clock" aria-hidden="true"></i>
+                                    <span>Processing: Instant</span>
+                                </div>
+                                <div class="bank-feature">
+                                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                    <span>Flexible repayment</span>
+                                </div>
+                            </div>
+                            <div class="eligibility-indicator eligible">
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <span>You qualify for this option</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-action-buttons">
+                        <button class="btn btn-outline" id="back-to-eligibility">Back</button>
+                        <button class="btn btn-primary" id="confirm-loan">Confirm & Receive Funds</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <div class="footer-logo-text">BET<span>Pay</span> <span class="ai-badge">AI</span></div>
+                </div>
+                <p>BETPay is transforming financial inclusion for the African diaspora through AI-powered technology and deep cultural understanding.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Visit our Facebook page"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Visit our Twitter profile"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Visit our Instagram profile"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Visit our LinkedIn page"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-container">
+                <h3 class="footer-heading">Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#" class="nav-link" data-page="home"><i class="fas fa-home" aria-hidden="true"></i> Home</a>
+                    <a href="#" class="nav-link" data-page="send-money"><i class="fas fa-paper-plane" aria-hidden="true"></i> Send Money</a>
+                    <a href="#" class="nav-link" data-page="bills"><i class="fas fa-file-invoice" aria-hidden="true"></i> Pay Bills</a>
+                    <a href="#" class="nav-link" data-page="loans"><i class="fas fa-hand-holding-usd" aria-hidden="true"></i> Loans</a>
+                    <a href="#" class="nav-link" data-page="testimonials"><i class="fas fa-users" aria-hidden="true"></i> Our Users</a>
+                </div>
+            </div>
+            <div class="footer-links-container">
+                <h3 class="footer-heading">AI Features</h3>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-lightbulb" aria-hidden="true"></i> Transfer Recommendations</a>
+                    <a href="#"><i class="fas fa-piggy-bank" aria-hidden="true"></i> Savings Advisor</a>
+                    <a href="#"><i class="fas fa-shield-alt" aria-hidden="true"></i> Fraud Detection</a>
+                    <a href="#"><i class="fas fa-chart-line" aria-hidden="true"></i> Currency Predictions</a>
+                    <a href="#"><i class="fas fa-robot" aria-hidden="true"></i> Financial Assistant</a>
+                </div>
+            </div>
+            <div class="footer-links-container">
+                <h3 class="footer-heading">Contact Us</h3>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 123 Innovation Ave, Accra, Ghana</a>
+                    <a href="#"><i class="fas fa-phone" aria-hidden="true"></i> +1 (800) BET-PAY1</a>
+                    <a href="#"><i class="fas fa-envelope" aria-hidden="true"></i> support@betpay.africa</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 BETPay AI. All rights reserved. Empowering the African Diaspora.
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="ai-chatbot">
+        <div class="chatbot-icon" id="chatbot-icon" role="button" aria-label="Open AI assistant">
+            <i class="fas fa-robot" aria-hidden="true"></i>
+        </div>
+        <div class="chatbot-container" id="chatbot-container" role="dialog" aria-labelledby="chat-header" aria-modal="true">
+            <div class="chat-header">
+                <h3>Amani AI Assistant</h3>
+                <span class="close-modal" id="close-chat" role="button" aria-label="Close chat">&times;</span>
+            </div>
+            <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div class="message bot">
+                    Hello! I'm Amani, your AI financial assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="Ask me anything..." aria-label="Type your message">
+                <button id="send-message" aria-label="Send message"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Accessibility features
+        const contrastToggle = document.getElementById('contrast-toggle');
+        contrastToggle.addEventListener('click', () => {
+            document.body.classList.toggle('high-contrast');
+            const status = document.getElementById('accessibility-status');
+            status.textContent = document.body.classList.contains('high-contrast') ? 
+                'High Contrast Mode Enabled' : 'Screen Reader Ready';
+        });
+        
+        // Page Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                this.setAttribute('aria-current', 'page');
+                
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show target page
+                const targetPage = this.getAttribute('data-page');
+                document.getElementById(`${targetPage}-page`).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Chatbot functionality
+        const chatbotIcon = document.getElementById('chatbot-icon');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const closeChat = document.getElementById('close-chat');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendMessageBtn = document.getElementById('send-message');
+        
+        chatbotIcon.addEventListener('click', function() {
+            chatbotContainer.style.display = 'flex';
+            chatInput.focus();
+        });
+        
+        closeChat.addEventListener('click', function() {
+            chatbotContainer.style.display = 'none';
+        });
+        
+        function addMessage(message, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function processMessage(message) {
+            message = message.toLowerCase();
+            
+            if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
+                const responses = [
+                    "Hello! How can I assist you today?", 
+                    "Hi there! What can I help you with?", 
+                    "Welcome! How can I support your financial needs?"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            } 
+            else if (message.includes('save') || message.includes('savings')) {
+                const responses = [
+                    "Based on your spending patterns, I recommend setting aside 10% of each transfer for savings. This could help you build an emergency fund of $500 in 6 months.", 
+                    "I noticed you send money monthly. Consider our 'Save While You Transfer' feature that automatically saves 5% of each transfer.", 
+                    "You could save $20 monthly by rounding up your transfers to the nearest $10 and saving the difference."
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            else if (message.includes('transfer') || message.includes('send money')) {
+                const responses = [
+                    "The best time to send money to Nigeria is Tuesday afternoon when exchange rates are typically most favorable.", 
+                    "For transfers to Ghana, I recommend using our standard transfer option to save on fees. Your recipient usually withdraws funds 2 days after receiving.", 
+                    "Our AI predicts currency rates will improve by 0.8% in the next 12 hours. Consider scheduling your transfer for later today."
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            else if (message.includes('budget') || message.includes('spending')) {
+                const responses = [
+                    "Your spending on family support has increased by 15% this month. Would you like me to help adjust your budget?", 
+                    "I can help you create a monthly budget based on your income and regular transfers. Would you like to set this up now?", 
+                    "Based on your transaction history, you could save $50 monthly by optimizing your bill payment schedule."
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            else if (message.includes('fraud') || message.includes('security')) {
+                const responses = [
+                    "I'm constantly monitoring your account for suspicious activity. So far, all transactions appear legitimate.", 
+                    "For enhanced security, I recommend enabling biometric authentication and transaction alerts.", 
+                    "I detected an unusual login attempt from a new device yesterday. Was this you?"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            else {
+                const responses = [
+                    "I'm here to help with your financial needs. You can ask me about transfers, savings, budgeting, or security.", 
+                    "I didn't quite understand. Can you rephrase your question?", 
+                    "As an AI assistant, I specialize in financial advice. Try asking about money transfers or savings strategies."
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+        }
+        
+        sendMessageBtn.addEventListener('click', function() {
+            const message = chatInput.value.trim();
+            if (message) {
+                addMessage(message, 'user');
+                chatInput.value = '';
+                
+                // Simulate AI thinking
+                setTimeout(() => {
+                    const response = processMessage(message);
+                    addMessage(response, 'bot');
+                }, 1000);
+            }
+        });
+        
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessageBtn.click();
+            }
+        });
+        
+        // Form accessibility enhancements
+        document.querySelectorAll('input, select, textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+        
+        // Form validation
+        function validateForm(formId) {
+            let isValid = true;
+            const form = document.getElementById(formId);
+            const requiredFields = form.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                const inputGroup = field.closest('.input-group');
+                const errorMessage = inputGroup.querySelector('.error-message');
+                
+                if (!field.value) {
+                    inputGroup.classList.add('error');
+                    isValid = false;
+                } else {
+                    inputGroup.classList.remove('error');
+                    
+                    // Special validation for amount fields
+                    if (field.type === 'number') {
+                        const min = parseFloat(field.getAttribute('min')) || 0;
+                        const max = parseFloat(field.getAttribute('max')) || Infinity;
+                        const value = parseFloat(field.value);
+                        
+                        if (value < min || value > max) {
+                            inputGroup.classList.add('error');
+                            if (errorMessage) errorMessage.textContent = `Please enter a value between ${min} and ${max}`;
+                            isValid = false;
+                        }
+                    }
+                }
+            });
+            
+            return isValid;
+        }
+        
+        // Send Money Confirmation
+        document.getElementById('send-money-btn').addEventListener('click', function() {
+            if (validateForm('send-money-form')) {
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show confirmation page
+                document.getElementById('send-confirmation-page').classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            } else {
+                showToast('Please fill all required fields correctly');
+            }
+        });
+        
+        // Pay Bill Confirmation
+        document.getElementById('pay-bill-btn').addEventListener('click', function() {
+            if (validateForm('bills-page')) {
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show confirmation page
+                document.getElementById('bill-confirmation-page').classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            } else {
+                showToast('Please fill all required fields correctly');
+            }
+        });
+        
+        // Confirmation page actions
+        document.getElementById('track-transaction').addEventListener('click', function() {
+            alert('Your transaction is being processed. You will receive a notification when it is completed.');
+        });
+        
+        document.getElementById('new-transfer').addEventListener('click', function() {
+            // Remove active class from all links
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            // Add active class to send money link
+            document.querySelector('[data-page="send-money"]').classList.add('active');
+            document.querySelector('[data-page="send-money"]').setAttribute('aria-current', 'page');
+            
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show send money page
+            document.getElementById('send-money-page').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
+        document.getElementById('new-bill').addEventListener('click', function() {
+            // Remove active class from all links
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            // Add active class to bills link
+            document.querySelector('[data-page="bills"]').classList.add('active');
+            document.querySelector('[data-page="bills"]').setAttribute('aria-current', 'page');
+            
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show bills page
+            document.getElementById('bills-page').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
+        // Download Receipt functionality
+        document.getElementById('download-receipt').addEventListener('click', function() {
+            const receipt = document.getElementById('receipt');
+            const options = {
+                margin: 1,
+                filename: 'BETPay_Receipt.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            // Show receipt preview
+            document.getElementById('receipt-container').style.display = 'flex';
+            
+            // Generate PDF
+            html2pdf().set(options).from(receipt).save();
+            
+            // Hide receipt after 5 seconds
+            setTimeout(() => {
+                document.getElementById('receipt-container').style.display = 'none';
+            }, 5000);
+        });
+        
+        document.getElementById('download-bill-receipt').addEventListener('click', function() {
+            showToast('Bill receipt downloaded successfully!');
+        });
+        
+        // Quick Send functionality
+        document.querySelectorAll('.favorite-recipient').forEach(favorite => {
+            favorite.addEventListener('click', function() {
+                const name = this.dataset.name;
+                const phone = this.dataset.phone;
+                
+                // Fill form fields
+                document.getElementById('recipient-name').value = name;
+                document.getElementById('recipient-phone').value = phone;
+                
+                // Visual feedback
+                this.classList.add('selected');
+                setTimeout(() => this.classList.remove('selected'), 1000);
+            });
+        });
+        
+        // Save recipient toggle
+        document.getElementById('save-recipient').addEventListener('change', function() {
+            if (this.checked) {
+                showToast('Recipient will be saved to favorites');
+            }
+        });
+        
+        document.getElementById('save-recipient-form').addEventListener('change', function() {
+            if (this.checked) {
+                showToast('Recipient will be saved to favorites');
+            }
+        });
+        
+        // Toast notification function
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Loan System Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Step Navigation
+            const steps = document.querySelectorAll('.loan-step');
+            const sections = document.querySelectorAll('.loan-form-section');
+            
+            // Loan Details Step
+            const loanAmountInput = document.getElementById('loan-amount');
+            const repaymentPeriodSelect = document.getElementById('repayment-period');
+            
+            // Summary Elements
+            const summaryAmount = document.getElementById('summary-amount');
+            const summaryRate = document.getElementById('summary-rate');
+            const summaryPayment = document.getElementById('summary-payment');
+            const summaryTotal = document.getElementById('summary-total');
+            
+            // Eligibility Step
+            const monthlyIncomeInput = document.getElementById('monthly-income');
+            const employmentStatusSelect = document.getElementById('employment-status');
+            const accountNumberInput = document.getElementById('account-number-loan');
+            const bankNameSelect = document.getElementById('bank-name-loan');
+            
+            // Results Display
+            const qualificationResult = document.getElementById('qualification-result');
+            
+            // Final Confirmation
+            const finalAmount = document.getElementById('final-amount');
+            const finalPayment = document.getElementById('final-payment');
+            
+            // Purpose Cards
+            const purposeCards = document.querySelectorAll('.purpose-card');
+            let selectedPurpose = 'education';
+            
+            // Initialize
+            updateLoanSummary();
+            
+            // Event Listeners
+            loanAmountInput.addEventListener('input', updateLoanSummary);
+            repaymentPeriodSelect.addEventListener('change', updateLoanSummary);
+            
+            document.getElementById('next-to-eligibility').addEventListener('click', function() {
+                if (validateForm('loan-details')) {
+                    navigateToStep(2);
+                }
+            });
+            
+            document.getElementById('next-to-confirm').addEventListener('click', function() {
+                if (validateForm('eligibility-check')) {
+                    checkEligibility();
+                    navigateToStep(3);
+                }
+            });
+            
+            document.getElementById('back-to-details').addEventListener('click', function() {
+                navigateToStep(1);
+            });
+            
+            document.getElementById('back-to-eligibility').addEventListener('click', function() {
+                navigateToStep(2);
+            });
+            
+            document.getElementById('reset-loan').addEventListener('click', function() {
+                loanAmountInput.value = '';
+                repaymentPeriodSelect.value = '';
+                updateLoanSummary();
+            });
+            
+            document.getElementById('confirm-loan').addEventListener('click', function() {
+                showToast('Congratulations! Your loan has been approved. Funds will be deposited within 24 hours.');
+                // Reset form
+                navigateToStep(1);
+                resetForm();
+            });
+            
+            purposeCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    purposeCards.forEach(c => {
+                        c.classList.remove('active');
+                        c.removeAttribute('aria-label');
+                    });
+                    this.classList.add('active');
+                    this.setAttribute('aria-label', `${this.querySelector('h4').textContent} selected`);
+                    selectedPurpose = this.dataset.purpose;
+                    updateLoanSummary();
+                });
+                
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        purposeCards.forEach(c => {
+                            c.classList.remove('active');
+                            c.removeAttribute('aria-label');
+                        });
+                        this.classList.add('active');
+                        this.setAttribute('aria-label', `${this.querySelector('h4').textContent} selected`);
+                        selectedPurpose = this.dataset.purpose;
+                        updateLoanSummary();
+                    }
+                });
+            });
+            
+            // Functions
+            function updateLoanSummary() {
+                const amount = parseFloat(loanAmountInput.value) || 0;
+                const period = parseInt(repaymentPeriodSelect.value) || 6;
+                
+                // Calculate loan details based on purpose
+                let interestRate = 8.5; // Default
+                
+                if (selectedPurpose === 'education') {
+                    interestRate = 7.9;
+                } else if (selectedPurpose === 'business') {
+                    interestRate = 9.5;
+                } else if (selectedPurpose === 'grocery') {
+                    interestRate = 12.0;
+                }
+                
+                // Calculate monthly payment
+                const monthlyRate = interestRate / 100 / 12;
+                const payment = amount * monthlyRate / (1 - Math.pow(1 + monthlyRate, -period));
+                const totalPayment = payment * period;
+                
+                // Update summary
+                summaryAmount.textContent = `$${amount.toFixed(2)}`;
+                summaryRate.textContent = `${interestRate}%`;
+                summaryPayment.textContent = `$${payment.toFixed(2)}`;
+                summaryTotal.textContent = `$${totalPayment.toFixed(2)}`;
+                
+                // Update final confirmation
+                finalAmount.textContent = `$${amount.toFixed(2)}`;
+                finalPayment.textContent = `$${payment.toFixed(2)}`;
+            }
+            
+            function validateLoanDetails() {
+                if (!loanAmountInput.value || loanAmountInput.value < 100) {
+                    alert('Please enter a loan amount of at least $100');
+                    return false;
+                }
+                
+                if (!repaymentPeriodSelect.value) {
+                    alert('Please select a repayment period');
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            function validateEligibility() {
+                if (!monthlyIncomeInput.value || monthlyIncomeInput.value < 500) {
+                    alert('Please enter a valid monthly income of at least $500');
+                    return false;
+                }
+                
+                if (!employmentStatusSelect.value) {
+                    alert('Please select your employment status');
+                    return false;
+                }
+                
+                if (!accountNumberInput.value) {
+                    alert('Please enter your account number');
+                    return false;
+                }
+                
+                if (!bankNameSelect.value) {
+                    alert('Please select your bank');
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            function checkEligibility() {
+                const amount = parseFloat(loanAmountInput.value);
+                const income = parseFloat(monthlyIncomeInput.value);
+                const employment = employmentStatusSelect.value;
+                
+                // Simple eligibility criteria
+                let isEligible = false;
+                let message = '';
+                
+                // Debt-to-income ratio check
+                const monthlyPayment = parseFloat(summaryPayment.textContent.replace('$', ''));
+                const dtiRatio = (monthlyPayment / income) * 100;
+                
+                if (dtiRatio > 40) {
+                    isEligible = false;
+                    message = `Your monthly payment ($${monthlyPayment.toFixed(2)}) is ${dtiRatio.toFixed(1)}% of your income, which is too high. Consider a smaller loan amount or longer repayment period.`;
+                } else if (employment === 'Unemployed') {
+                    isEligible = false;
+                    message = 'Unfortunately, we cannot approve loans for unemployed applicants at this time.';
+                } else if (amount > 5000) {
+                    isEligible = false;
+                    message = 'For loans over $5000, additional documentation is required. Please contact our support team.';
+                } else {
+                    isEligible = true;
+                    message = 'Congratulations! You qualify for this loan based on your financial profile.';
+                }
+                
+                // Display result
+                qualificationResult.innerHTML = `
+                    <div class="${isEligible ? 'qualified' : 'not-qualified'}">
+                        <i class="fas ${isEligible ? 'fa-check-circle' : 'fa-times-circle'} result-icon" aria-hidden="true"></i>
+                        <h3>${isEligible ? 'Eligible' : 'Not Eligible'}</h3>
+                        <p>${message}</p>
+                    </div>
+                `;
+                
+                // Enable/disable next button based on eligibility
+                document.getElementById('next-to-confirm').disabled = !isEligible;
+            }
+            
+            function navigateToStep(stepNumber) {
+                // Update steps
+                steps.forEach((step, index) => {
+                    if (index < stepNumber) {
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                    }
+                });
+                
+                // Show active section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(stepNumber === 1 ? 'loan-details' : 
+                                       stepNumber === 2 ? 'eligibility-check' : 
+                                       'loan-confirmation').classList.add('active');
+            }
+            
+            function resetForm() {
+                // Reset all inputs
+                loanAmountInput.value = '';
+                repaymentPeriodSelect.value = '';
+                monthlyIncomeInput.value = '';
+                employmentStatusSelect.value = '';
+                accountNumberInput.value = '';
+                bankNameSelect.value = '';
+                
+                // Reset purpose selection
+                purposeCards.forEach(card => card.classList.remove('active'));
+                document.querySelector('[data-purpose="education"]').classList.add('active');
+                selectedPurpose = 'education';
+                
+                // Update summary
+                updateLoanSummary();
+                
+                // Clear qualification result
+                qualificationResult.innerHTML = '';
+            }
+        });
+        
+        // Screen reader announcement
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const announcement = document.createElement('div');
+                announcement.setAttribute('aria-live', 'polite');
+                announcement.className = 'sr-only';
+                announcement.textContent = 'BETPay AI financial platform fully loaded. All features are now accessible.';
+                document.body.appendChild(announcement);
+                
+                setTimeout(() => {
+                    document.body.removeChild(announcement);
+                }, 5000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
